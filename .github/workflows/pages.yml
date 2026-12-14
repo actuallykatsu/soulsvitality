@@ -25,6 +25,9 @@ jobs:
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Turns Pages on with the Actions source when it is not enabled yet.
+          enablement: true
 
       - name: Stamp base path
         env:
