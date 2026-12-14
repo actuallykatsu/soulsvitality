@@ -17,7 +17,6 @@ OUT = ROOT / "assets"
 
 BG = (8, 7, 6, 255)
 BONE = (243, 236, 223, 255)
-RUST = (216, 58, 34, 255)
 BONE_DIM = (196, 184, 164, 255)
 
 
@@ -97,7 +96,7 @@ def fit_font(draw, text, path, start, minimum, max_width):
 def open_graph(logo: Image.Image) -> Image.Image:
     w, h = 1200, 630
     canvas = Image.new("RGBA", (w, h), BG)
-    canvas.alpha_composite(radial_glow((w, h), RUST, 0.7))
+    canvas.alpha_composite(radial_glow((w, h), (255, 255, 255, 255), 0.18))
 
     trimmed = trim_alpha(logo)
     target_h = 500
@@ -122,24 +121,24 @@ def open_graph(logo: Image.Image) -> Image.Image:
     # Misregistered rust print, then bone ink.
     y = 168
     for line, font in ((line1, font1), (line2, font2)):
-        draw.text((left + 5, y + 2), line, font=font, fill=(216, 58, 34, 210))
+        draw.text((left + 4, y + 2), line, font=font, fill=(0, 0, 0, 220))
         draw.text((left, y), line, font=font, fill=BONE)
         y += int(font.size * 0.86)
 
     rule_y = y + 18
-    draw.rectangle((left, rule_y, left + 220, rule_y + 6), fill=RUST)
+    draw.rectangle((left, rule_y, left + 220, rule_y + 6), fill=BONE)
 
-    tag = "SHOW UP.  LIFT HEAVY.  STAY VITAL."
+    tag = "DISCIPLINE OVER EVERYTHING."
     tag_font = fit_font(draw, tag, barlow, 32, 18, max_w)
     draw.text((left, rule_y + 28), tag, font=tag_font, fill=BONE_DIM)
 
     handle_font = ImageFont.truetype(str(barlow), 28)
-    draw.text((left, 548), "@SOULSVITALITY", font=handle_font, fill=RUST)
+    draw.text((left, 548), "@SOULSVITALITY", font=handle_font, fill=BONE)
 
     # Poster frame.
     frame = ImageDraw.Draw(canvas)
-    frame.rectangle((18, 18, w - 19, h - 19), outline=(243, 236, 223, 90), width=2)
-    frame.rectangle((28, 28, w - 29, h - 29), outline=(216, 58, 34, 160), width=2)
+    frame.rectangle((18, 18, w - 19, h - 19), outline=(243, 236, 223, 140), width=2)
+    frame.rectangle((28, 28, w - 29, h - 29), outline=(180, 180, 180, 120), width=2)
     return canvas.convert("RGB")
 
 
@@ -148,8 +147,6 @@ def main() -> None:
         raise SystemExit(f"Missing logo: {LOGO}")
     logo = Image.open(LOGO).convert("RGBA")
     OUT.mkdir(parents=True, exist_ok=True)
-
-    grain(256).save(OUT / "grain.png", optimize=True)
 
     icon32 = fit_square(logo, 32, 0.08)
     icon16 = fit_square(logo, 16, 0.06)
@@ -166,7 +163,7 @@ def main() -> None:
         OUT / "apple-touch-icon.png", optimize=True
     )
     open_graph(logo).save(OUT / "og.png", optimize=True, quality=86)
-    print("wrote grain, favicon, apple-touch icon, og.png")
+    print("wrote favicon, apple-touch icon, og.png")
 
 
 if __name__ == "__main__":

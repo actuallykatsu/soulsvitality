@@ -8,11 +8,18 @@
 
   var amp = document.getElementById("amp");
   var audio = document.getElementById("bed");
-  var quoteEl = document.getElementById("quote-line");
-  var kickerEl = document.getElementById("quote-kicker");
+  var quoteEl = document.getElementById("hero-quote");
+  var est = document.getElementById("est");
   var STORAGE = "sv-audio";
   var wantSound = false;
   var playing = false;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Leave data-year empty until the owner supplies one. A value like "2019" prints "EST. 2019".
+  if (est) {
+    var year = (est.getAttribute("data-year") || "").trim();
+    est.textContent = year ? "EST. " + year : "EST.";
+  }
 
   function setAmp(on) {
     amp.classList.toggle("is-on", on);
@@ -89,12 +96,98 @@
       return res.json();
     })
     .then(function (quotes) {
-      if (!Array.isArray(quotes) || !quotes.length) return;
+      if (!Array.isArray(quotes) || !quotes.length || !quoteEl) return;
       var item = quotes[dayIndex(quotes.length)];
-      if (item.kicker) kickerEl.textContent = item.kicker;
       if (item.line) quoteEl.textContent = item.line;
     })
     .catch(function () {});
+
+  var reelA = document.getElementById("reel-a");
+  var reelB = document.getElementById("reel-b");
+  var clips = ["barbell", "squat", "deadlift"];
+  var nodes = [reelA, reelB];
+  var slot = 0;
+  var clipIndex = 0;
+
+  function extFor(video) {
+    var probe = document.createElement("video");
+    if (probe.canPlayType('video/webm; codecs="vp9"')) return "webm";
+    if (video && video.currentSrc && video.currentSrc.indexOf(".webm") !== -1) return "webm";
+    return "mp4";
+  }
+
+  var ext = extFor(reelA);
+
+  function clipUrl(name) {
+    return asset("assets/video/" + name + "." + ext);
+  }
+
+  function prep(video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+  }
+
+  nodes.forEach(prep);
+
+  function showNext() {
+    if (reduceMotion) return;
+    var incoming = nodes[1 - slot];
+    var outgoing = nodes[slot];
+    var nextIndex = (clipIndex + 1) % clips.length;
+    var url = clipUrl(clips[nextIndex]);
+
+    var playIncoming = function () {
+      var attempt = incoming.play();
+      incoming.classList.add("is-on");
+      outgoing.classList.remove("is-on");
+      slot = 1 - slot;
+      clipIndex = nextIndex;
+      window.setTimeout(function () {
+        outgoing.pause();
+      }, 800);
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    };
+
+    if (incoming.getAttribute("data-url") !== url) {
+      incoming.setAttribute("data-url", url);
+      incoming.src = url;
+      incoming.addEventListener("canplay", function onReady() {
+        incoming.removeEventListener("canplay", onReady);
+        playIncoming();
+      });
+      incoming.load();
+    } else {
+      try { incoming.currentTime = 0; } catch (err) { /* not seekable yet */ }
+      playIncoming();
+    }
+  }
+
+  function bindEnded(video) {
+    video.addEventListener("ended", function () {
+      if (nodes[slot] !== video) return;
+      showNext();
+    });
+  }
+
+  nodes.forEach(bindEnded);
+
+  if (reduceMotion) {
+    reelA.removeAttribute("autoplay");
+    reelA.pause();
+  } else if (reelA) {
+    var kick = reelA.play();
+    if (kick && kick.catch) {
+      kick.catch(function () {
+        var resumeVideo = function () {
+          reelA.play().catch(function () {});
+        };
+        window.addEventListener("pointerdown", resumeVideo, { once: true });
+      });
+    }
+  }
 
   var root = document.getElementById("video-root");
   var scriptLoaded = false;

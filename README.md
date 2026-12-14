@@ -49,6 +49,20 @@ Leave `videos` empty to show TikTok's official profile embed for `@soulsvitality
 
 Edit `data/quotes.json`. The page picks one line per local calendar day.
 
+## Founded line
+
+In `index.html`, the hero line is `EST.` until a year is set. Put a year on the element when one is known:
+
+```html
+<p class="est" id="est" data-year="2019">EST.</p>
+```
+
+Leave `data-year` empty to keep the year off.
+
+## Background footage
+
+`assets/video/` holds three Pexels clips, graded black and white, plus `CREDITS.txt` with the source URL and license for each. They rotate behind the page. The poster frame is `assets/video/poster.jpg`.
+
 ## Music
 
 `assets/audio/summon-the-rawk.mp3`

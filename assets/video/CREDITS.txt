@@ -1,0 +1,30 @@
+Background footage is free stock under the Pexels License
+(https://www.pexels.com/license/). The license allows free use and modification,
+including commercial projects. Attribution is not required; it is included here.
+
+These files are trimmed, cropped to a vertical frame, graded to black and white,
+and re-encoded with the audio removed. They are not footage of Arnold
+Schwarzenegger, David Goggins, or any other named athlete.
+
+1. barbell.mp4 / barbell.webm
+   Man lifting a barbell
+   Tima Miroshnichenko
+   https://www.pexels.com/video/man-lifting-a-barbell-5319754/
+   Source file: https://videos.pexels.com/video-files/5319754/5319754-hd_720_1280_25fps.mp4
+
+2. squat.mp4 / squat.webm
+   Man doing barbell squats
+   Tima Miroshnichenko
+   https://www.pexels.com/video/man-doing-barbell-squats-5319755/
+   Source file: https://videos.pexels.com/video-files/5319755/5319755-hd_1280_720_25fps.mp4
+
+3. deadlift.mp4 / deadlift.webm
+   Young adults practicing deadlifts in a gym
+   Ketut Subiyanto
+   https://www.pexels.com/video/man-lifting-barbell-4859738/
+   Source file: https://videos.pexels.com/video-files/4859738/4859738-hd_1280_720_25fps.mp4
+
+poster.jpg is a frame from barbell.mp4.
+
+Film grain, scratches, and dust in assets/textures/ were generated for this site.
+They are not from a third-party image.
