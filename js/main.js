@@ -15,7 +15,7 @@
   var playing = false;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Leave data-year empty until the owner supplies one. A value like "2019" prints "EST. 2019".
+  // data-year on #est is the founding year. Empty prints "EST." with no year.
   if (est) {
     var year = (est.getAttribute("data-year") || "").trim();
     est.textContent = year ? "EST. " + year : "EST.";

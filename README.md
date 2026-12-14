@@ -51,13 +51,13 @@ Edit `data/quotes.json`. The page picks one line per local calendar day.
 
 ## Founded line
 
-In `index.html`, the hero line is `EST.` until a year is set. Put a year on the element when one is known:
+The hero line is **EST. 2024**. It lives on the element in `index.html`:
 
 ```html
-<p class="est" id="est" data-year="2019">EST.</p>
+<p class="est" id="est" data-year="2024">EST. 2024</p>
 ```
 
-Leave `data-year` empty to keep the year off.
+Leave `data-year` empty to show `EST.` with no year.
 
 ## Background footage
 
