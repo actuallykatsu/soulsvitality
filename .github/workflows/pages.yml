@@ -1,0 +1,66 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a production deploy finish. Don't cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Stamp base path
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 scripts/stamp-base.py
+          python3 - << 'PY'
+          import os
+          from pathlib import Path
+          html = Path("_site/index.html").read_text(encoding="utf-8")
+          if "__BASE_" in html:
+              raise SystemExit("base path tokens were not stamped")
+          base = os.environ.get("BASE_PATH", "").strip().rstrip("/")
+          logo = f'src="{base}/assets/logo.png"'
+          audio = f'src="{base}/assets/audio/summon-the-rawk.mp3"'
+          if logo not in html or audio not in html:
+              raise SystemExit(f"asset URLs were not stamped for base {base!r}")
+          for rel in ("assets/logo.png", "assets/og.png", "css/styles.css"):
+              if not Path("_site", rel).exists():
+                  raise SystemExit(f"missing {rel}")
+          print("stamp check ok", logo)
+          PY
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
