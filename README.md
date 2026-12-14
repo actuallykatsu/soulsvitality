@@ -47,7 +47,7 @@ Leave `videos` empty to show TikTok's official profile embed for `@soulsvitality
 
 ## Daily mindset
 
-Edit `data/quotes.json`. The page picks one line per local calendar day.
+Edit `data/quotes.json`. The mindset section picks one line per local calendar day. The hero line under the logo is fixed: **For The Souls**.
 
 ## Founded line
 

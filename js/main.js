@@ -8,7 +8,8 @@
 
   var amp = document.getElementById("amp");
   var audio = document.getElementById("bed");
-  var quoteEl = document.getElementById("hero-quote");
+  var quoteEl = document.getElementById("quote-line");
+  var kickerEl = document.getElementById("quote-kicker");
   var est = document.getElementById("est");
   var STORAGE = "sv-audio";
   var wantSound = false;
@@ -98,6 +99,7 @@
     .then(function (quotes) {
       if (!Array.isArray(quotes) || !quotes.length || !quoteEl) return;
       var item = quotes[dayIndex(quotes.length)];
+      if (item.kicker && kickerEl) kickerEl.textContent = item.kicker;
       if (item.line) quoteEl.textContent = item.line;
     })
     .catch(function () {});
